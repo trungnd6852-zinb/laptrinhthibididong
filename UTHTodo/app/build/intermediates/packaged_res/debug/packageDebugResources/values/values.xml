@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="uth_background">#FFF8F8FA</color>
+    <color name="uth_black">#FF1C1C1E</color>
+    <color name="uth_blue">#FF2F5BEA</color>
+    <color name="uth_white">#FFFFFFFF</color>
+    <string name="app_name">UTH Todo</string>
+    <style name="Theme.UTHTodo" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/uth_white</item>
+        <item name="android:navigationBarColor">@color/uth_white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

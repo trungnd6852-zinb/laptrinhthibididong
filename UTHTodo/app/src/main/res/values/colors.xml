@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="uth_blue">#FF2F5BEA</color>
+    <color name="uth_black">#FF1C1C1E</color>
+    <color name="uth_white">#FFFFFFFF</color>
+    <color name="uth_background">#FFF8F8FA</color>
+</resources>

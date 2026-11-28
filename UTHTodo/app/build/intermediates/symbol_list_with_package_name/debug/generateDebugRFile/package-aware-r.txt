@@ -1,0 +1,10 @@
+com.uth.todo
+color uth_background
+color uth_black
+color uth_blue
+color uth_white
+drawable ic_launcher_foreground
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+style Theme_UTHTodo
