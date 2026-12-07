@@ -23,9 +23,6 @@ class HomeViewModel(private val repository: TaskRepository) : ViewModel() {
     val todayTotalCount: StateFlow<Int> = repository.getTotalCountByDate(today)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
 
-    val allTasks: StateFlow<List<Task>> = repository.getAllTasks()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
     val hocTapCount: StateFlow<Int> = repository.getTasksByGroup(TaskGroup.HOC_TAP)
         .map { tasks -> tasks.count { !it.isCompleted } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)

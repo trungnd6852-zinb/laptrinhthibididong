@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.uth.todo.app-mergeDebugResources-1:/values-watch-v20/values-watch-v20.xml",
+            "outputFile": "com.uth.todo.app-mergeDebugResources-65:/values-watch-v20/values-watch-v20.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\2680e40eecbf228c18e9c1d81fd4beff\\transformed\\play-services-auth-21.3.0\\res\\values-watch-v20\\values.xml",

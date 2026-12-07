@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.uth.todo.app-mergeDebugResources-1:/values-am/values-am.xml",
+            "outputFile": "com.uth.todo.app-mergeDebugResources-65:/values-am/values-am.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\efc392a59725235737ed6745392e9841\\transformed\\play-services-basement-18.4.0\\res\\values-am\\values.xml",

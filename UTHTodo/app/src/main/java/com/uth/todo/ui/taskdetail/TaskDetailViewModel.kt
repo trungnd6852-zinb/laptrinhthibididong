@@ -27,13 +27,7 @@ class TaskDetailViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
 
     init {
-        loadTask()
-    }
-
-    private fun loadTask() {
-        viewModelScope.launch {
-            _task.value = repository.getTaskById(taskId)
-        }
+        viewModelScope.launch { _task.value = repository.getTaskById(taskId) }
     }
 
     fun toggleTaskCompletion() {
@@ -47,28 +41,20 @@ class TaskDetailViewModel(
     }
 
     fun deleteTask() {
-        viewModelScope.launch {
-            _task.value?.let { repository.deleteTask(it) }
-        }
+        viewModelScope.launch { _task.value?.let { repository.deleteTask(it) } }
     }
 
     fun addSubTask(title: String) {
         if (title.isBlank()) return
-        viewModelScope.launch {
-            repository.insertSubTask(SubTask(taskId = taskId, title = title.trim()))
-        }
+        viewModelScope.launch { repository.insertSubTask(SubTask(taskId = taskId, title = title.trim())) }
     }
 
     fun toggleSubTask(subTask: SubTask) {
-        viewModelScope.launch {
-            repository.updateSubTask(subTask.copy(isCompleted = !subTask.isCompleted))
-        }
+        viewModelScope.launch { repository.updateSubTask(subTask.copy(isCompleted = !subTask.isCompleted)) }
     }
 
     fun deleteSubTask(subTask: SubTask) {
-        viewModelScope.launch {
-            repository.deleteSubTask(subTask)
-        }
+        viewModelScope.launch { repository.deleteSubTask(subTask) }
     }
 }
 

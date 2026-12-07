@@ -28,7 +28,6 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
@@ -49,23 +48,34 @@ fun HomeScreen(
     val dateStr = today.format(DateTimeFormatter.ofPattern("dd 'tháng' MM", Locale("vi")))
     val progressPercent = if (todayTotalCount > 0) (todayCompletedCount * 100 / todayTotalCount) else 0
 
-    // Extract initials from name
-    val initials = userName.split(" ").take(2).map { it.firstOrNull()?.uppercaseChar() ?: ' ' }.joinToString("")
+    val initials = userName.trim().split(" ")
+        .filter { it.isNotBlank() }
+        .take(2)
+        .mapNotNull { it.firstOrNull()?.uppercaseChar() }
+        .joinToString("")
+        .ifEmpty { "MA" }
+
+    val displayGreetingName = userName.ifBlank { "UTH" }
+
+    val primary = MaterialTheme.colorScheme.primary
+    val bg = MaterialTheme.colorScheme.background
+    val surface = MaterialTheme.colorScheme.surface
+    val onBg = MaterialTheme.colorScheme.onBackground
+    val onVar = MaterialTheme.colorScheme.onSurfaceVariant
 
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(UTHBackground),
+            .background(bg),
         contentPadding = PaddingValues(bottom = 100.dp)
     ) {
-        // Header (theo thiết kế Hình 5: nền trắng, card tiến độ xanh, 2 card danh mục trắng)
+        // Header (hỗ trợ cả Light Mode & Dark Mode như Ảnh 7)
         item {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp, vertical = 16.dp)
             ) {
-                // Top row: avatar, date + greeting, notification bell
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -78,12 +88,12 @@ fun HomeScreen(
                         Box(
                             modifier = Modifier
                                 .size(40.dp)
-                                .background(UTHBlueLight, CircleShape),
+                                .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = initials,
-                                color = UTHBlue,
+                                color = primary,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 14.sp
                             )
@@ -91,23 +101,39 @@ fun HomeScreen(
                         Column {
                             Text(
                                 text = "$dayOfWeek, $dateStr",
-                                color = UTHGray,
+                                color = onVar,
                                 fontSize = 12.sp
                             )
                             Text(
-                                text = "Chào UTH!",
-                                color = UTHBlack,
+                                text = "Chào $displayGreetingName!",
+                                color = onBg,
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.Bold
                             )
                         }
                     }
 
-                    IconButton(onClick = onNotificationClick) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(surface)
+                            .clickable { onNotificationClick() },
+                        contentAlignment = Alignment.Center
+                    ) {
                         Icon(
                             imageVector = Icons.Outlined.Notifications,
                             contentDescription = "Thông báo",
-                            tint = UTHBlack
+                            tint = onBg,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(8.dp)
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(UTHRed)
                         )
                     }
                 }
@@ -117,7 +143,7 @@ fun HomeScreen(
                 // Progress card
                 Surface(
                     shape = RoundedCornerShape(18.dp),
-                    color = UTHBlue,
+                    color = primary,
                     shadowElevation = 2.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -175,11 +201,14 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     CategoryCard(
-                        icon = Icons.Filled.MenuBook,
-                        iconTint = UTHBlue,
-                        iconBg = UTHBlueLight,
+                        icon = Icons.Filled.School,
+                        iconTint = primary,
+                        iconBg = MaterialTheme.colorScheme.primaryContainer,
                         title = "Học tập",
                         count = "$hocTapCount việc còn lại",
+                        surfaceColor = surface,
+                        onBg = onBg,
+                        onVar = onVar,
                         modifier = Modifier
                             .weight(1f)
                             .clickable { onSeeAllClick() }
@@ -187,9 +216,12 @@ fun HomeScreen(
                     CategoryCard(
                         icon = Icons.Filled.Home,
                         iconTint = UTHOrange,
-                        iconBg = UTHOrange.copy(alpha = 0.12f),
+                        iconBg = UTHOrange.copy(alpha = 0.14f),
                         title = "Cuộc sống",
                         count = "$cuocSongCount việc còn lại",
+                        surfaceColor = surface,
+                        onBg = onBg,
+                        onVar = onVar,
                         modifier = Modifier
                             .weight(1f)
                             .clickable { onSeeAllClick() }
@@ -203,7 +235,7 @@ fun HomeScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -211,15 +243,14 @@ fun HomeScreen(
                     text = "Việc hôm nay",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = UTHBlack
+                    color = onBg
                 )
                 TextButton(onClick = onSeeAllClick) {
-                    Text("Xem tất cả", color = UTHBlue, fontSize = 14.sp)
+                    Text("Xem tất cả", color = primary, fontSize = 14.sp)
                 }
             }
         }
 
-        // Task items
         if (todayTasks.isEmpty()) {
             item {
                 Box(
@@ -232,21 +263,13 @@ fun HomeScreen(
                         Icon(
                             Icons.Outlined.TaskAlt,
                             contentDescription = null,
-                            tint = UTHGrayMedium,
+                            tint = onVar,
                             modifier = Modifier.size(48.dp)
                         )
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Chưa có việc gì hôm nay",
-                            color = UTHGray,
-                            fontSize = 14.sp
-                        )
+                        Text("Chưa có việc gì hôm nay", color = onVar, fontSize = 14.sp)
                         Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Nhấn + để thêm công việc mới",
-                            color = UTHGrayMedium,
-                            fontSize = 12.sp
-                        )
+                        Text("Nhấn + để thêm công việc mới", color = onVar.copy(alpha = 0.7f), fontSize = 12.sp)
                     }
                 }
             }
@@ -269,11 +292,14 @@ private fun CategoryCard(
     iconBg: Color,
     title: String,
     count: String,
+    surfaceColor: Color,
+    onBg: Color,
+    onVar: Color,
     modifier: Modifier = Modifier
 ) {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = UTHWhite,
+        color = surfaceColor,
         shadowElevation = 1.dp,
         modifier = modifier
     ) {
@@ -287,25 +313,11 @@ private fun CategoryCard(
                     .background(iconBg, RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(18.dp)
-                )
+                Icon(imageVector = icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
             }
             Column {
-                Text(
-                    text = title,
-                    color = UTHBlack,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 15.sp
-                )
-                Text(
-                    text = count,
-                    color = UTHGray,
-                    fontSize = 12.sp
-                )
+                Text(text = title, color = onBg, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                Text(text = count, color = onVar, fontSize = 12.sp)
             }
         }
     }
@@ -317,9 +329,14 @@ fun TaskItem(
     onClick: () -> Unit,
     onToggle: () -> Unit
 ) {
+    val primary = MaterialTheme.colorScheme.primary
+    val surface = MaterialTheme.colorScheme.surface
+    val onBg = MaterialTheme.colorScheme.onBackground
+    val onVar = MaterialTheme.colorScheme.onSurfaceVariant
+
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = UTHCardBg,
+        color = surface,
         shadowElevation = 1.dp,
         modifier = Modifier
             .fillMaxWidth()
@@ -330,15 +347,11 @@ fun TaskItem(
             modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Checkbox
-            IconButton(
-                onClick = onToggle,
-                modifier = Modifier.size(28.dp)
-            ) {
+            IconButton(onClick = onToggle, modifier = Modifier.size(28.dp)) {
                 Icon(
                     imageVector = if (task.isCompleted) Icons.Filled.CheckCircle else Icons.Outlined.Circle,
                     contentDescription = null,
-                    tint = if (task.isCompleted) UTHGreen else UTHGrayMedium,
+                    tint = if (task.isCompleted) primary else onVar,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -350,7 +363,7 @@ fun TaskItem(
                     text = task.title,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
-                    color = if (task.isCompleted) UTHGray else UTHBlack,
+                    color = if (task.isCompleted) onVar else onBg,
                     textDecoration = if (task.isCompleted) TextDecoration.LineThrough else TextDecoration.None,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -360,11 +373,10 @@ fun TaskItem(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    // Group tag
-                    val groupColor = if (task.group == TaskGroup.HOC_TAP) UTHBlue else UTHGreen
+                    val groupColor = if (task.group == TaskGroup.HOC_TAP) primary else UTHOrange
                     Surface(
                         shape = RoundedCornerShape(4.dp),
-                        color = groupColor.copy(alpha = 0.1f)
+                        color = groupColor.copy(alpha = 0.14f)
                     ) {
                         Text(
                             text = task.group.displayName,
@@ -374,10 +386,9 @@ fun TaskItem(
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
                     }
-                    // Time
                     Text(
-                        text = task.time.take(5), // HH:mm
-                        color = UTHGray,
+                        text = task.time.take(5),
+                        color = onVar,
                         fontSize = 12.sp
                     )
                 }
@@ -386,7 +397,7 @@ fun TaskItem(
             Icon(
                 Icons.Filled.ChevronRight,
                 contentDescription = null,
-                tint = UTHGrayMedium,
+                tint = onVar,
                 modifier = Modifier.size(20.dp)
             )
         }

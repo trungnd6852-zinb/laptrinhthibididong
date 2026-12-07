@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 
 object SampleDataSeeder {
-
     suspend fun seedIfEmpty(repository: TaskRepository) {
         val existing = repository.getAllTasks().first()
         if (existing.isNotEmpty()) return
@@ -18,7 +17,7 @@ object SampleDataSeeder {
         val tomorrow = today.plusDays(1)
         val laterThisWeek = today.plusDays(3)
 
-        val task1Id = repository.insertTask(
+        repository.insertTask(
             Task(
                 title = "Tập thể dục 30 phút",
                 note = "",

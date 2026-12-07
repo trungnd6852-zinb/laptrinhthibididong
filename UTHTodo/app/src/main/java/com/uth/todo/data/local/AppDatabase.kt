@@ -13,7 +13,6 @@ import com.uth.todo.data.model.Task
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
-
     abstract fun taskDao(): TaskDao
 
     companion object {

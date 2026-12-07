@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TaskDao {
-
     @Query("SELECT * FROM tasks ORDER BY date ASC, time ASC")
     fun getAllTasks(): Flow<List<Task>>
 
@@ -47,7 +46,6 @@ interface TaskDao {
     @Query("SELECT COUNT(*) FROM tasks WHERE date = :date")
     fun getTotalCountByDate(date: String): Flow<Int>
 
-    // Subtask queries
     @Query("SELECT * FROM subtasks WHERE taskId = :taskId ORDER BY id ASC")
     fun getSubTasksByTaskId(taskId: Long): Flow<List<SubTask>>
 

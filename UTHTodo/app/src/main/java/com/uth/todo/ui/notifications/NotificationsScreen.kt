@@ -16,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -30,130 +29,64 @@ fun NotificationsScreen(
     onReminderSettingsClick: () -> Unit
 ) {
     val notifications by viewModel.notifications.collectAsState()
+    val primary = MaterialTheme.colorScheme.primary
+    val bg = MaterialTheme.colorScheme.background
+    val surface = MaterialTheme.colorScheme.surface
+    val onBg = MaterialTheme.colorScheme.onBackground
+    val onVar = MaterialTheme.colorScheme.onSurfaceVariant
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(UTHBackground)
-    ) {
-        // Header
+    Column(modifier = Modifier.fillMaxSize().background(bg)) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(UTHWhite)
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+            modifier = Modifier.fillMaxWidth().background(surface).padding(horizontal = 20.dp, vertical = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "Thông báo",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = UTHBlack
-            )
+            Text("Thông báo", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = onBg)
             if (notifications.isNotEmpty()) {
                 TextButton(onClick = { viewModel.markAllAsRead() }) {
-                    Text(
-                        text = "Đánh dấu đã đọc",
-                        color = UTHBlue,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium
-                    )
+                    Text("Đánh dấu đã đọc", color = primary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 }
             }
         }
 
         if (notifications.isEmpty()) {
-            // EmptyView (hiển thị sau 10 giây hoặc khi không có thông báo)
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 32.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+            Box(modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(contentAlignment = Alignment.BottomEnd) {
                         Box(
-                            modifier = Modifier
-                                .size(84.dp)
-                                .clip(CircleShape)
-                                .background(UTHBlueLight),
+                            modifier = Modifier.size(84.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Notifications,
-                                contentDescription = null,
-                                tint = UTHBlue,
-                                modifier = Modifier.size(38.dp)
-                            )
+                            Icon(Icons.Outlined.Notifications, null, tint = primary, modifier = Modifier.size(38.dp))
                         }
                         Box(
-                            modifier = Modifier
-                                .size(24.dp)
-                                .clip(CircleShape)
-                                .background(UTHGreen),
+                            modifier = Modifier.size(24.dp).clip(CircleShape).background(UTHGreen),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(
-                                imageVector = Icons.Filled.Check,
-                                contentDescription = null,
-                                tint = UTHWhite,
-                                modifier = Modifier.size(14.dp)
-                            )
+                            Icon(Icons.Filled.Check, null, tint = UTHWhite, modifier = Modifier.size(14.dp))
                         }
                     }
-
                     Spacer(modifier = Modifier.height(20.dp))
-
-                    Text(
-                        text = "Chưa có thông báo nào",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = UTHBlack
-                    )
-
+                    Text("Chưa có thông báo nào", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = onBg)
                     Spacer(modifier = Modifier.height(8.dp))
-
                     Text(
-                        text = "Khi có việc sắp đến hạn, quá hạn hoặc lời nhắc, bạn sẽ thấy chúng ở đây.",
-                        fontSize = 14.sp,
-                        color = UTHGray,
-                        textAlign = TextAlign.Center,
-                        lineHeight = 20.sp
+                        "Khi có việc sắp đến hạn, quá hạn hoặc lời nhắc, bạn sẽ thấy chúng ở đây.",
+                        fontSize = 14.sp, color = onVar, textAlign = TextAlign.Center, lineHeight = 20.sp
                     )
-
                     Spacer(modifier = Modifier.height(24.dp))
-
                     Button(
                         onClick = onAddTaskClick,
                         shape = RoundedCornerShape(24.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = UTHBlue),
+                        colors = ButtonDefaults.buttonColors(containerColor = primary),
                         modifier = Modifier.height(46.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
+                        Icon(Icons.Filled.Add, null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "Thêm việc cần làm",
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
+                        Text("Thêm việc cần làm", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     }
-
                     Spacer(modifier = Modifier.height(12.dp))
-
                     TextButton(onClick = onReminderSettingsClick) {
-                        Text(
-                            text = "Cài đặt nhắc việc",
-                            color = UTHBlue,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium
-                        )
+                        Text("Cài đặt nhắc việc", color = primary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                     }
                 }
             }
@@ -163,9 +96,7 @@ fun NotificationsScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                items(notifications, key = { it.id }) { item ->
-                    NotificationCard(item)
-                }
+                items(notifications, key = { it.id }) { item -> NotificationCard(item) }
             }
         }
     }
@@ -173,78 +104,37 @@ fun NotificationsScreen(
 
 @Composable
 private fun NotificationCard(item: NotificationItem) {
+    val primary = MaterialTheme.colorScheme.primary
+    val primaryContainer = MaterialTheme.colorScheme.primaryContainer
+    val surface = MaterialTheme.colorScheme.surface
+    val onBg = MaterialTheme.colorScheme.onBackground
+    val onVar = MaterialTheme.colorScheme.onSurfaceVariant
+
     val (icon, iconTint, iconBg) = when (item.type) {
-        NotificationType.UPCOMING -> Triple(Icons.Filled.AccessAlarm, UTHBlue, UTHBlueLight)
-        NotificationType.OVERDUE -> Triple(Icons.Filled.WarningAmber, UTHRed, UTHRed.copy(alpha = 0.12f))
-        NotificationType.DONE -> Triple(Icons.Filled.CheckCircle, UTHGreen, UTHGreen.copy(alpha = 0.12f))
-        NotificationType.REMINDER -> Triple(Icons.Filled.NotificationsActive, UTHBlue, UTHBlueLight)
+        NotificationType.UPCOMING -> Triple(Icons.Filled.AccessAlarm, primary, primaryContainer)
+        NotificationType.OVERDUE -> Triple(Icons.Filled.WarningAmber, UTHRed, UTHRed.copy(alpha = 0.14f))
+        NotificationType.DONE -> Triple(Icons.Filled.CheckCircle, UTHGreen, UTHGreen.copy(alpha = 0.14f))
+        NotificationType.REMINDER -> Triple(Icons.Filled.NotificationsActive, primary, primaryContainer)
     }
 
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = UTHWhite,
-        shadowElevation = 1.dp,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.Top
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(iconBg),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(18.dp)
-                )
+    Surface(shape = RoundedCornerShape(14.dp), color = surface, shadowElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+        Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.Top) {
+            Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(iconBg), contentAlignment = Alignment.Center) {
+                Icon(icon, null, tint = iconTint, modifier = Modifier.size(18.dp))
             }
-
             Spacer(modifier = Modifier.width(12.dp))
-
             Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = item.title,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = UTHBlack
-                    )
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            text = item.timeLabel,
-                            fontSize = 12.sp,
-                            color = UTHGray
-                        )
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(item.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = onBg)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(item.timeLabel, fontSize = 12.sp, color = onVar)
                         if (item.isUnread) {
-                            Box(
-                                modifier = Modifier
-                                    .size(7.dp)
-                                    .clip(CircleShape)
-                                    .background(UTHBlue)
-                            )
+                            Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(primary))
                         }
                     }
                 }
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = item.message,
-                    fontSize = 13.sp,
-                    color = UTHGray,
-                    lineHeight = 18.sp
-                )
+                Text(item.message, fontSize = 13.sp, color = onVar, lineHeight = 18.sp)
             }
         }
     }

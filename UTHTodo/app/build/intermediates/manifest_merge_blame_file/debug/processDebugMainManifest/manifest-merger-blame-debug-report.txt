@@ -12,8 +12,8 @@
 9-->INJECTED
 10
 11    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-11-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:5:5-77
-11-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:5:22-74
+11-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:5:5-77
+11-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:5:22-74
 12    <uses-permission android:name="android.permission.INTERNET" />
 12-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5c40862e4280319e52da8aead3524ec0\transformed\firebase-auth-23.1.0\AndroidManifest.xml:25:5-67
 12-->[com.google.firebase:firebase-auth:23.1.0] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\5c40862e4280319e52da8aead3524ec0\transformed\firebase-auth-23.1.0\AndroidManifest.xml:25:22-64
@@ -36,42 +36,42 @@
 20-->[androidx.core:core:1.13.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\b4c45c9c482b039622b1765f3a9a8898\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
 21
 22    <application
-22-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:7:5-24:19
+22-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:7:5-24:19
 23        android:allowBackup="true"
-23-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:8:9-35
+23-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:8:9-35
 24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 24-->[androidx.core:core:1.13.1] C:\Users\Lenovo\.gradle\caches\9.6.0\transforms\b4c45c9c482b039622b1765f3a9a8898\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
 25        android:debuggable="true"
 26        android:extractNativeLibs="false"
 26-->INJECTED
 27        android:icon="@mipmap/ic_launcher"
-27-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:9:9-43
+27-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:9:9-43
 28        android:label="UTH Todo"
-28-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:10:9-33
+28-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:10:9-33
 29        android:roundIcon="@mipmap/ic_launcher_round"
-29-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:11:9-54
+29-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:11:9-54
 30        android:supportsRtl="true"
-30-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:12:9-35
+30-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:12:9-35
 31        android:testOnly="true"
 32        android:theme="@style/Theme.UTHTodo" >
-32-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:13:9-45
+32-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:13:9-45
 33        <activity
-33-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:15:9-23:20
+33-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:15:9-23:20
 34            android:name="com.uth.todo.MainActivity"
-34-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:16:13-41
+34-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:16:13-41
 35            android:exported="true"
-35-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:17:13-36
+35-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:17:13-36
 36            android:theme="@style/Theme.UTHTodo" >
-36-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:18:13-49
+36-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:18:13-49
 37            <intent-filter>
-37-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:19:13-22:29
+37-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:19:13-22:29
 38                <action android:name="android.intent.action.MAIN" />
-38-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:20:17-69
-38-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:20:25-66
+38-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:20:17-69
+38-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:20:25-66
 39
 40                <category android:name="android.intent.category.LAUNCHER" />
-40-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:21:17-77
-40-->C:\Users\Lenovo\.gemini\antigravity\scratch\UTHTodo\app\src\main\AndroidManifest.xml:21:27-74
+40-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:21:17-77
+40-->C:\laptrinhdidong\UTHTodo\app\src\main\AndroidManifest.xml:21:27-74
 41            </intent-filter>
 42        </activity>
 43        <activity

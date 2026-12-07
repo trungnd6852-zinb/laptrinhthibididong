@@ -28,60 +28,35 @@ data class AddTaskUiState(
 )
 
 class AddTaskViewModel(private val repository: TaskRepository) : ViewModel() {
-
     private val _uiState = MutableStateFlow(AddTaskUiState())
     val uiState: StateFlow<AddTaskUiState> = _uiState
 
-    fun updateTitle(title: String) {
-        _uiState.value = _uiState.value.copy(title = title)
-    }
-
-    fun updateNote(note: String) {
-        _uiState.value = _uiState.value.copy(note = note)
-    }
-
-    fun updateGroup(group: TaskGroup) {
-        _uiState.value = _uiState.value.copy(group = group)
-    }
-
-    fun updateDate(date: LocalDate) {
-        _uiState.value = _uiState.value.copy(date = date)
-    }
-
-    fun updateTime(time: LocalTime) {
-        _uiState.value = _uiState.value.copy(time = time)
-    }
-
-    fun updateReminder(isOn: Boolean) {
-        _uiState.value = _uiState.value.copy(isReminderOn = isOn)
-    }
-
-    fun updatePriority(priority: TaskPriority) {
-        _uiState.value = _uiState.value.copy(priority = priority)
-    }
-
-    fun updateRepeatType(type: String) {
-        _uiState.value = _uiState.value.copy(repeatType = type)
-    }
+    fun updateTitle(title: String) { _uiState.value = _uiState.value.copy(title = title) }
+    fun updateNote(note: String) { _uiState.value = _uiState.value.copy(note = note) }
+    fun updateGroup(group: TaskGroup) { _uiState.value = _uiState.value.copy(group = group) }
+    fun updateDate(date: LocalDate) { _uiState.value = _uiState.value.copy(date = date) }
+    fun updateTime(time: LocalTime) { _uiState.value = _uiState.value.copy(time = time) }
+    fun updateReminder(isOn: Boolean) { _uiState.value = _uiState.value.copy(isReminderOn = isOn) }
+    fun updatePriority(priority: TaskPriority) { _uiState.value = _uiState.value.copy(priority = priority) }
 
     fun saveTask() {
         val state = _uiState.value
         if (state.title.isBlank()) return
-
         viewModelScope.launch {
             _uiState.value = state.copy(isSaving = true)
-            val task = Task(
-                title = state.title.trim(),
-                note = state.note.trim(),
-                group = state.group,
-                date = state.date.toString(),
-                time = state.time.toString(),
-                isReminderOn = state.isReminderOn,
-                reminderMinutesBefore = state.reminderMinutesBefore,
-                priority = state.priority,
-                repeatType = state.repeatType
+            repository.insertTask(
+                Task(
+                    title = state.title.trim(),
+                    note = state.note.trim(),
+                    group = state.group,
+                    date = state.date.toString(),
+                    time = state.time.toString(),
+                    isReminderOn = state.isReminderOn,
+                    reminderMinutesBefore = state.reminderMinutesBefore,
+                    priority = state.priority,
+                    repeatType = state.repeatType
+                )
             )
-            repository.insertTask(task)
             _uiState.value = state.copy(isSaving = false, isSaved = true)
         }
     }

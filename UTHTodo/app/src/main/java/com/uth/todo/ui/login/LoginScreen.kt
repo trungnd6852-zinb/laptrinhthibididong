@@ -42,6 +42,12 @@ fun LoginScreen(
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
+    val primary = MaterialTheme.colorScheme.primary
+    val bg = MaterialTheme.colorScheme.background
+    val surface = MaterialTheme.colorScheme.surface
+    val onBg = MaterialTheme.colorScheme.onBackground
+    val onVar = MaterialTheme.colorScheme.onSurfaceVariant
+
     val googleSignInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -66,20 +72,12 @@ fun LoginScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(UTHWhite)
+            .background(bg)
             .padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
         if (onBack != null) {
-            IconButton(
-                onClick = onBack,
-                modifier = Modifier.size(36.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.ArrowBackIosNew,
-                    contentDescription = "Quay lại",
-                    tint = UTHBlack,
-                    modifier = Modifier.size(18.dp)
-                )
+            IconButton(onClick = onBack, modifier = Modifier.size(36.dp)) {
+                Icon(Icons.Filled.ArrowBackIosNew, "Quay lại", tint = onBg, modifier = Modifier.size(18.dp))
             }
         } else {
             Spacer(modifier = Modifier.height(36.dp))
@@ -87,130 +85,49 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // App Logo Box
         Box(
             modifier = Modifier
                 .size(72.dp)
-                .background(UTHBlue, RoundedCornerShape(18.dp)),
+                .background(primary, RoundedCornerShape(18.dp)),
             contentAlignment = Alignment.Center
         ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.CheckCircle,
-                        contentDescription = null,
-                        tint = UTHWhite,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Box(
-                        modifier = Modifier
-                            .width(24.dp)
-                            .height(6.dp)
-                            .background(UTHWhite, RoundedCornerShape(3.dp))
-                    )
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(Icons.Filled.CheckCircle, null, tint = UTHWhite, modifier = Modifier.size(16.dp))
+                    Box(Modifier.width(24.dp).height(6.dp).background(UTHWhite, RoundedCornerShape(3.dp)))
                 }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Circle,
-                        contentDescription = null,
-                        tint = UTHWhite.copy(alpha = 0.7f),
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Box(
-                        modifier = Modifier
-                            .width(18.dp)
-                            .height(6.dp)
-                            .background(UTHWhite.copy(alpha = 0.5f), RoundedCornerShape(3.dp))
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(Icons.Outlined.Circle, null, tint = UTHWhite.copy(alpha = 0.7f), modifier = Modifier.size(16.dp))
+                    Box(Modifier.width(18.dp).height(6.dp).background(UTHWhite.copy(alpha = 0.5f), RoundedCornerShape(3.dp)))
                 }
             }
         }
 
         Spacer(modifier = Modifier.height(24.dp))
-
-        Text(
-            text = "Chào mừng đến với\nUTH Todo",
-            fontSize = 28.sp,
-            fontWeight = FontWeight.Bold,
-            color = UTHBlack,
-            lineHeight = 34.sp
-        )
-
+        Text("Chào mừng đến với\nUTH Todo", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = onBg, lineHeight = 34.sp)
         Spacer(modifier = Modifier.height(10.dp))
-
-        Text(
-            text = "Đăng nhập để lưu công việc và đồng bộ\ntrên mọi thiết bị của bạn.",
-            fontSize = 15.sp,
-            color = UTHGray,
-            lineHeight = 22.sp
-        )
-
+        Text("Đăng nhập để lưu công việc và đồng bộ\ntrên mọi thiết bị của bạn.", fontSize = 15.sp, color = onVar, lineHeight = 22.sp)
         Spacer(modifier = Modifier.height(24.dp))
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Sync,
-                contentDescription = null,
-                tint = UTHBlue,
-                modifier = Modifier.size(18.dp)
-            )
-            Text(
-                text = "Tự động sao lưu, không lo mất dữ liệu",
-                fontSize = 14.sp,
-                color = UTHBlack
-            )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Filled.Sync, null, tint = primary, modifier = Modifier.size(18.dp))
+            Text("Tự động sao lưu, không lo mất dữ liệu", fontSize = 14.sp, color = onBg)
         }
-
         Spacer(modifier = Modifier.height(12.dp))
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Devices,
-                contentDescription = null,
-                tint = UTHBlue,
-                modifier = Modifier.size(18.dp)
-            )
-            Text(
-                text = "Dùng trên điện thoại, máy tính bảng",
-                fontSize = 14.sp,
-                color = UTHBlack
-            )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Icons.Filled.Devices, null, tint = primary, modifier = Modifier.size(18.dp))
+            Text("Dùng trên điện thoại, máy tính bảng", fontSize = 14.sp, color = onBg)
         }
 
         if (errorMessage != null) {
             Spacer(modifier = Modifier.height(16.dp))
-            Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = UTHRed.copy(alpha = 0.1f),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = errorMessage!!,
-                    color = UTHRed,
-                    fontSize = 13.sp,
-                    modifier = Modifier.padding(12.dp)
-                )
+            Surface(shape = RoundedCornerShape(10.dp), color = UTHRed.copy(alpha = 0.12f), modifier = Modifier.fillMaxWidth()) {
+                Text(errorMessage!!, color = UTHRed, fontSize = 13.sp, modifier = Modifier.padding(12.dp))
             }
         }
 
         Spacer(modifier = Modifier.weight(1f))
 
-        // Continue with Google (Firebase Auth)
         OutlinedButton(
             onClick = {
                 errorMessage = null
@@ -227,101 +144,49 @@ fun LoginScreen(
                 googleSignInLauncher.launch(client.signInIntent)
             },
             enabled = !isLoading,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp),
+            modifier = Modifier.fillMaxWidth().height(52.dp),
             shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, UTHGrayMedium),
-            colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = UTHWhite,
-                contentColor = UTHBlack
-            )
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+            colors = ButtonDefaults.outlinedButtonColors(containerColor = surface, contentColor = onBg)
         ) {
             if (isLoading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(20.dp),
-                    color = UTHBlue,
-                    strokeWidth = 2.dp
-                )
+                CircularProgressIndicator(modifier = Modifier.size(20.dp), color = primary, strokeWidth = 2.dp)
             } else {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Box(
-                        modifier = Modifier
-                            .size(22.dp)
-                            .background(UTHGrayLight, CircleShape),
+                        modifier = Modifier.size(22.dp).background(MaterialTheme.colorScheme.surfaceVariant, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "G",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = UTHBlack
-                        )
+                        Text("G", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = onBg)
                     }
-                    Text(
-                        text = "Tiếp tục với Google",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    Text("Tiếp tục với Google", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            HorizontalDivider(modifier = Modifier.weight(1f), color = UTHGrayLight)
-            Text(
-                text = "hoặc",
-                fontSize = 13.sp,
-                color = UTHGray,
-                modifier = Modifier.padding(horizontal = 12.dp)
-            )
-            HorizontalDivider(modifier = Modifier.weight(1f), color = UTHGrayLight)
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+            Text("hoặc", fontSize = 13.sp, color = onVar, modifier = Modifier.padding(horizontal = 12.dp))
+            HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
         }
-
         Spacer(modifier = Modifier.height(12.dp))
 
-        TextButton(
-            onClick = onGuestContinue,
-            enabled = !isLoading,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(
-                text = "Dùng thử không cần tài khoản",
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = UTHBlue
-            )
+        TextButton(onClick = onGuestContinue, enabled = !isLoading, modifier = Modifier.fillMaxWidth()) {
+            Text("Dùng thử không cần tài khoản", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = primary)
         }
-
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
             text = buildAnnotatedString {
                 append("Khi tiếp tục, bạn đồng ý với ")
-                withStyle(SpanStyle(textDecoration = TextDecoration.Underline)) {
-                    append("Điều khoản sử dụng")
-                }
+                withStyle(SpanStyle(textDecoration = TextDecoration.Underline)) { append("Điều khoản sử dụng") }
                 append(" và ")
-                withStyle(SpanStyle(textDecoration = TextDecoration.Underline)) {
-                    append("Chính sách quyền riêng tư")
-                }
+                withStyle(SpanStyle(textDecoration = TextDecoration.Underline)) { append("Chính sách quyền riêng tư") }
                 append(" của UTH Todo.")
             },
-            fontSize = 11.sp,
-            color = UTHGray,
-            textAlign = TextAlign.Center,
-            lineHeight = 16.sp,
-            modifier = Modifier.fillMaxWidth()
+            fontSize = 11.sp, color = onVar, textAlign = TextAlign.Center, lineHeight = 16.sp, modifier = Modifier.fillMaxWidth()
         )
-
         Spacer(modifier = Modifier.height(16.dp))
     }
 }

@@ -23,12 +23,12 @@ data class Task(
     val title: String,
     val note: String = "",
     val group: TaskGroup = TaskGroup.HOC_TAP,
-    val date: String = LocalDate.now().toString(),       // ISO format
-    val time: String = LocalTime.now().toString(),       // ISO format
+    val date: String = LocalDate.now().toString(),
+    val time: String = LocalTime.now().toString(),
     val isReminderOn: Boolean = false,
     val reminderMinutesBefore: Int = 15,
     val priority: TaskPriority = TaskPriority.VUA,
     val isCompleted: Boolean = false,
-    val repeatType: String = "Không",  // Không / Hàng ngày / Hàng tuần
+    val repeatType: String = "Không",
     val createdAt: Long = System.currentTimeMillis()
 )

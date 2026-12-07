@@ -1,11 +1,9 @@
 package com.uth.todo.navigation
 
-import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
@@ -16,12 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
@@ -29,6 +26,7 @@ import com.uth.todo.data.auth.FirebaseAuthHelper
 import com.uth.todo.data.local.AppDatabase
 import com.uth.todo.data.local.PreferencesManager
 import com.uth.todo.data.local.SampleDataSeeder
+import com.uth.todo.data.local.ThemeMode
 import com.uth.todo.data.repository.TaskRepository
 import com.uth.todo.ui.addtask.AddTaskScreen
 import com.uth.todo.ui.addtask.AddTaskViewModel
@@ -41,6 +39,7 @@ import com.uth.todo.ui.notifications.NotificationsScreen
 import com.uth.todo.ui.notifications.NotificationsViewModel
 import com.uth.todo.ui.onboarding.OnboardingScreen
 import com.uth.todo.ui.profile.ProfileScreen
+import com.uth.todo.ui.settings.SettingsScreen
 import com.uth.todo.ui.splash.SplashScreen
 import com.uth.todo.ui.taskdetail.TaskDetailScreen
 import com.uth.todo.ui.taskdetail.TaskDetailViewModel
@@ -48,7 +47,7 @@ import com.uth.todo.ui.taskdetail.TaskDetailViewModelFactory
 import com.uth.todo.ui.tasklist.TaskListScreen
 import com.uth.todo.ui.tasklist.TaskListViewModel
 import com.uth.todo.ui.tasklist.TaskListViewModelFactory
-import com.uth.todo.ui.theme.*
+import com.uth.todo.ui.theme.UTHWhite
 import kotlinx.coroutines.launch
 
 data class BottomNavItem(
@@ -79,15 +78,23 @@ fun AppNavigation(
     LaunchedEffect(Unit) {
         SampleDataSeeder.seedIfEmpty(repository)
     }
+
     val isOnboardingCompleted by preferencesManager.isOnboardingCompleted.collectAsState(initial = null)
     val isLoggedIn by preferencesManager.isLoggedIn.collectAsState(initial = null)
     val userName by preferencesManager.userName.collectAsState(initial = "Minh Anh")
     val userEmail by preferencesManager.userEmail.collectAsState(initial = "minhanh@gmail.com")
 
+    val themeMode by preferencesManager.themeMode.collectAsState(initial = ThemeMode.LIGHT)
+    val accentIndex by preferencesManager.accentIndex.collectAsState(initial = 0)
+    val fontScale by preferencesManager.fontScale.collectAsState(initial = 1.0f)
+    val reminderEnabled by preferencesManager.reminderEnabled.collectAsState(initial = true)
+    val soundEnabled by preferencesManager.soundEnabled.collectAsState(initial = true)
+    val dailySummaryEnabled by preferencesManager.dailySummaryEnabled.collectAsState(initial = false)
+    val language by preferencesManager.language.collectAsState(initial = "Tiếng Việt")
+
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    // Pages that show bottom nav
     val showBottomBar = currentRoute in listOf(
         Screen.Home.route,
         Screen.TaskList.route,
@@ -95,11 +102,10 @@ fun AppNavigation(
         Screen.Settings.route
     )
 
-    // Don't render until onboarding/login state is known
     if (isOnboardingCompleted == null || isLoggedIn == null) return
 
     Scaffold(
-        containerColor = UTHBackground,
+        containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             if (showBottomBar) {
                 BottomNavBar(
@@ -142,9 +148,7 @@ fun AppNavigation(
             composable(Screen.Onboarding.route) {
                 OnboardingScreen(
                     onFinished = {
-                        scope.launch {
-                            preferencesManager.setOnboardingCompleted()
-                        }
+                        scope.launch { preferencesManager.setOnboardingCompleted() }
                         navController.navigate(Screen.Login.route) {
                             popUpTo(Screen.Onboarding.route) { inclusive = true }
                         }
@@ -155,17 +159,13 @@ fun AppNavigation(
             composable(Screen.Login.route) {
                 LoginScreen(
                     onGoogleLoginSuccess = { name, email ->
-                        scope.launch {
-                            preferencesManager.setUserInfo(name, email)
-                        }
+                        scope.launch { preferencesManager.setUserInfo(name, email) }
                         navController.navigate(Screen.Home.route) {
                             popUpTo(Screen.Login.route) { inclusive = true }
                         }
                     },
                     onGuestContinue = {
-                        scope.launch {
-                            preferencesManager.setUserInfo("Sinh viên UTH", "guest@uth.edu.vn")
-                        }
+                        scope.launch { preferencesManager.setUserInfo("Minh Anh", "minhanh@gmail.com") }
                         navController.navigate(Screen.Home.route) {
                             popUpTo(Screen.Login.route) { inclusive = true }
                         }
@@ -178,12 +178,8 @@ fun AppNavigation(
                 HomeScreen(
                     viewModel = vm,
                     userName = userName,
-                    onTaskClick = { taskId ->
-                        navController.navigate(Screen.TaskDetail.createRoute(taskId))
-                    },
-                    onAddTaskClick = {
-                        navController.navigate(Screen.AddTask.route)
-                    },
+                    onTaskClick = { taskId -> navController.navigate(Screen.TaskDetail.createRoute(taskId)) },
+                    onAddTaskClick = { navController.navigate(Screen.AddTask.route) },
                     onSeeAllClick = {
                         navController.navigate(Screen.TaskList.route) {
                             popUpTo(Screen.Home.route) { saveState = true }
@@ -205,9 +201,7 @@ fun AppNavigation(
                 val vm: TaskListViewModel = viewModel(factory = TaskListViewModelFactory(repository))
                 TaskListScreen(
                     viewModel = vm,
-                    onTaskClick = { taskId ->
-                        navController.navigate(Screen.TaskDetail.createRoute(taskId))
-                    }
+                    onTaskClick = { taskId -> navController.navigate(Screen.TaskDetail.createRoute(taskId)) }
                 )
             }
 
@@ -225,9 +219,7 @@ fun AppNavigation(
                 arguments = listOf(navArgument("taskId") { type = NavType.LongType })
             ) { backStackEntry ->
                 val taskId = backStackEntry.arguments?.getLong("taskId") ?: 0L
-                val vm: TaskDetailViewModel = viewModel(
-                    factory = TaskDetailViewModelFactory(repository, taskId)
-                )
+                val vm: TaskDetailViewModel = viewModel(factory = TaskDetailViewModelFactory(repository, taskId))
                 TaskDetailScreen(
                     viewModel = vm,
                     onBack = { navController.popBackStack() },
@@ -239,9 +231,7 @@ fun AppNavigation(
                 val vm: NotificationsViewModel = viewModel()
                 NotificationsScreen(
                     viewModel = vm,
-                    onAddTaskClick = {
-                        navController.navigate(Screen.AddTask.route)
-                    },
+                    onAddTaskClick = { navController.navigate(Screen.AddTask.route) },
                     onReminderSettingsClick = {
                         navController.navigate(Screen.Settings.route) {
                             popUpTo(Screen.Home.route) { saveState = true }
@@ -253,42 +243,40 @@ fun AppNavigation(
             }
 
             composable(Screen.Settings.route) {
-                val completedCount by repository.getCompletedCount()
-                    .collectAsState(initial = 0)
-                val totalCount by repository.getTotalCount()
-                    .collectAsState(initial = 0)
-
-                ProfileScreen(
+                SettingsScreen(
                     userName = userName,
-                    userEmail = userEmail,
-                    completedCount = completedCount,
-                    totalCount = totalCount,
-                    onLogout = {
-                        FirebaseAuthHelper.signOut(context)
-                        scope.launch {
-                            preferencesManager.logout()
-                        }
-                        navController.navigate(Screen.Login.route) {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    }
+                    themeMode = themeMode,
+                    accentIndex = accentIndex,
+                    fontScale = fontScale,
+                    reminderEnabled = reminderEnabled,
+                    soundEnabled = soundEnabled,
+                    dailySummaryEnabled = dailySummaryEnabled,
+                    language = language,
+                    onThemeModeChange = { mode -> scope.launch { preferencesManager.setThemeMode(mode) } },
+                    onAccentIndexChange = { idx -> scope.launch { preferencesManager.setAccentIndex(idx) } },
+                    onFontScaleChange = { scale -> scope.launch { preferencesManager.setFontScale(scale) } },
+                    onReminderChange = { enabled -> scope.launch { preferencesManager.setReminderEnabled(enabled) } },
+                    onSoundChange = { enabled -> scope.launch { preferencesManager.setSoundEnabled(enabled) } },
+                    onDailySummaryChange = { enabled -> scope.launch { preferencesManager.setDailySummaryEnabled(enabled) } },
+                    onLanguageChange = { lang -> scope.launch { preferencesManager.setLanguage(lang) } },
+                    onProfileClick = { navController.navigate(Screen.Profile.route) }
                 )
             }
 
             composable(Screen.Profile.route) {
-                val completedCount by repository.getCompletedCount()
-                    .collectAsState(initial = 0)
-                val totalCount by repository.getTotalCount()
-                    .collectAsState(initial = 0)
+                val completedCount by repository.getCompletedCount().collectAsState(initial = 0)
+                val totalCount by repository.getTotalCount().collectAsState(initial = 0)
 
                 ProfileScreen(
                     userName = userName,
                     userEmail = userEmail,
                     completedCount = completedCount,
                     totalCount = totalCount,
+                    onBackClick = { navController.popBackStack() },
                     onLogout = {
+                        FirebaseAuthHelper.signOut(context)
                         scope.launch { preferencesManager.logout() }
-                        navController.navigate(Screen.Onboarding.route) {
+                        navController.navigate(Screen.Login.route) {
                             popUpTo(0) { inclusive = true }
                         }
                     }
@@ -303,10 +291,11 @@ fun BottomNavBar(
     currentRoute: String?,
     onItemClick: (String) -> Unit
 ) {
-    Surface(
-        color = UTHWhite,
-        shadowElevation = 8.dp
-    ) {
+    val primary = MaterialTheme.colorScheme.primary
+    val surface = MaterialTheme.colorScheme.surface
+    val onVar = MaterialTheme.colorScheme.onSurfaceVariant
+
+    Surface(color = surface, shadowElevation = 8.dp) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -316,22 +305,16 @@ fun BottomNavBar(
         ) {
             bottomNavItems.forEach { item ->
                 if (item.route == "add") {
-                    // FAB center
                     Box(
                         modifier = Modifier
                             .size(52.dp)
                             .shadow(4.dp, CircleShape)
                             .clip(CircleShape)
-                            .background(UTHBlue)
+                            .background(primary)
                             .clickable { onItemClick("add") },
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            Icons.Filled.Add,
-                            contentDescription = "Thêm",
-                            tint = UTHWhite,
-                            modifier = Modifier.size(28.dp)
-                        )
+                        Icon(Icons.Filled.Add, "Thêm", tint = UTHWhite, modifier = Modifier.size(28.dp))
                     }
                 } else {
                     val isSelected = currentRoute == item.route
@@ -344,14 +327,14 @@ fun BottomNavBar(
                         Icon(
                             imageVector = if (isSelected) item.selectedIcon else item.unselectedIcon,
                             contentDescription = item.label,
-                            tint = if (isSelected) UTHBlue else UTHGray,
+                            tint = if (isSelected) primary else onVar,
                             modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
                             text = item.label,
                             fontSize = 10.sp,
-                            color = if (isSelected) UTHBlue else UTHGray,
+                            color = if (isSelected) primary else onVar,
                             fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal
                         )
                     }
@@ -360,4 +343,3 @@ fun BottomNavBar(
         }
     }
 }
-

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.uth.todo.app-mergeDebugResources-1:/values-en-rIN/values-en-rIN.xml",
+            "outputFile": "com.uth.todo.app-mergeDebugResources-65:/values-en-rIN/values-en-rIN.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\eb012644058a20b57500601cb1c51ad6\\transformed\\foundation-release\\res\\values-en-rIN\\values-en-rIN.xml",

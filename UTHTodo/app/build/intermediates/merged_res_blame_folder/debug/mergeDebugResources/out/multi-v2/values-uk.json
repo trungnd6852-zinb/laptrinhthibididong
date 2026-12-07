@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.uth.todo.app-mergeDebugResources-1:/values-uk/values-uk.xml",
+            "outputFile": "com.uth.todo.app-mergeDebugResources-65:/values-uk/values-uk.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Lenovo\\.gradle\\caches\\9.6.0\\transforms\\1974a1f47ed97a0d1c094c9a648ccc5f\\transformed\\credentials-1.2.0-rc01\\res\\values-uk\\values-uk.xml",

@@ -4,7 +4,6 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Top row: white check circle + white pill -->
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M34,42 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
@@ -17,8 +16,6 @@
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M48,38 L76,38 A4,4 0 0,1 80,42 L80,42 A4,4 0 0,1 76,46 L48,46 A4,4 0 0,1 44,42 L44,42 A4,4 0 0,1 48,38 Z" />
-
-    <!-- Bottom row: translucent circle + translucent pill -->
     <path
         android:strokeColor="#B3C6FF"
         android:strokeWidth="3"
